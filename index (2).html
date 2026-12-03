@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>My Profile | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(19, 27, 49, .72);
+      --text: #f4f7ff;
+      --muted: #aab5d0;
+      --accent: #8b7cff;
+      --cyan: #58d8e8;
+      --line: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(105, 83, 255, .22), transparent 28rem),
+        radial-gradient(circle at 88% 30%, rgba(35, 203, 220, .14), transparent 26rem),
+        var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .16;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(2px); pointer-events: none; z-index: -1; animation: float 9s ease-in-out infinite; }
+    .orb.one { width: 180px; height: 180px; background: rgba(139,124,255,.12); top: 65%; left: -70px; }
+    .orb.two { width: 130px; height: 130px; background: rgba(88,216,232,.10); top: 8%; right: -40px; animation-delay: -4s; }
+    @keyframes float { 50% { transform: translate3d(18px,-25px,0); } }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+    .brand { font-weight: 800; letter-spacing: .08em; font-size: 1rem; }
+    .brand span { color: var(--cyan); }
+    nav a { color: var(--muted); text-decoration: none; font-size: .9rem; margin-left: 25px; transition: color .25s; }
+    nav a:hover { color: white; }
+    .hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 55px; align-items: center; padding: 76px 0 90px; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .19em; font-size: .75rem; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.5rem); line-height: 1.06; letter-spacing: -.055em; }
+    h1 .gradient { background: linear-gradient(100deg, #a99eff, #65e5ed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .intro { color: var(--muted); line-height: 1.9; max-width: 590px; margin: 24px 0 30px; font-size: 1rem; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 20px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: .9rem; transition: transform .25s, box-shadow .25s, background .25s; }
+    .btn:hover { transform: translateY(-4px); }
+    .primary { color: #0b1020; background: linear-gradient(110deg, #a99eff, #65e5ed); box-shadow: 0 10px 30px rgba(103,190,230,.18); }
+    .secondary { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+    .profile-card { position: relative; padding: 24px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.025)); box-shadow: 0 25px 80px rgba(0,0,0,.25); backdrop-filter: blur(18px); animation: rise .9s both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(25px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .avatar { width: 100%; aspect-ratio: 1 / 1; border-radius: 20px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 30% 20%, #b4aaff, #6558b9 48%, #182b4d); position: relative; }
+    .avatar::before { content: ""; position: absolute; width: 220px; height: 220px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; }
+    .avatar::after { content: ""; position: absolute; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; }
+    .avatar-mark { font-size: clamp(5rem, 12vw, 8rem); font-weight: 800; color: rgba(255,255,255,.9); text-shadow: 0 15px 35px rgba(0,0,0,.2); z-index: 1; }
+    .card-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 2px 3px; }
+    .card-caption strong { display: block; font-size: 1.05rem; }
+    .card-caption small { display: block; color: var(--muted); margin-top: 5px; }
+    .status { color: #8ef0c1; font-size: .75rem; white-space: nowrap; }
+    section { padding: 35px 0 75px; }
+    .section-head { margin-bottom: 25px; }
+    .section-head p { color: var(--cyan); font-size: .73rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 10px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.04em; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+    .glass { border: 1px solid var(--line); border-radius: 20px; padding: 27px; background: var(--panel); backdrop-filter: blur(14px); transition: transform .3s, border-color .3s; }
+    .glass:hover { transform: translateY(-5px); border-color: rgba(139,124,255,.5); }
+    .glass p { color: var(--muted); line-height: 1.85; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .fact span { color: var(--muted); display: block; font-size: .78rem; margin-bottom: 7px; }
+    .fact strong { font-size: .98rem; font-weight: 600; }
+    .skills { display: flex; flex-wrap: wrap; gap: 11px; }
+    .chip { padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; color: #dfe6ff; background: rgba(255,255,255,.045); font-size: .85rem; transition: .25s; }
+    .chip:hover { background: rgba(139,124,255,.18); border-color: var(--accent); transform: translateY(-3px); }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project { min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; }
+    .project-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 13px; background: linear-gradient(135deg, rgba(169,158,255,.25), rgba(101,229,237,.16)); font-size: 1.35rem; margin-bottom: 22px; }
+    .project h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .project p { font-size: .87rem; }
+    .contact { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact p { color: var(--muted); margin-top: 10px; line-height: 1.7; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 35px; color: #7f8aa8; font-size: .8rem; text-align: center; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      nav { align-items: flex-start; gap: 15px; flex-direction: column; }
+      nav a { margin: 0 17px 0 0; }
+      .hero { grid-template-columns: 1fr; padding: 50px 0 65px; gap: 35px; }
+      .profile-card { max-width: 390px; margin: auto; }
+      .about-grid, .project-grid { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <div class="wrap">
+    <nav>
+      <div class="brand">MY<span>PROFILE.</span></div>
+      <div>
+        <a href="#about">Giới thiệu</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#projects">Dự án</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+    </nav>
+
+    <main>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Xin chào, mình là Zanying</p>
+          <h1>Sinh viên<br><span class="gradient">K70_HTTT.</span></h1>
+          <p class="intro">Một sinh viên yêu thích công nghệ, sáng tạo và luôn tò mò trước những điều mới. Mình đang từng bước học hỏi, thử nghiệm và biến ý tưởng thành những sản phẩm thú vị.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Khám phá dự án <span>↗</span></a>
+            <a class="btn secondary" href="#contact">Kết nối với mình</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar"><span class="avatar-mark">ME</span></div>
+          <div class="card-caption">
+            <div><strong>Zanying</strong><small>Sinh viên · Người sáng tạo</small></div>
+            <span class="status">● Available</span>
+          </div>
+        </aside>
+      </div>
+
+      <section id="about" class="reveal">
+        <div class="section-head"><p>01 / About me</p><h2>Một chút về mình</h2></div>
+        <div class="about-grid">
+          <div class="glass"><p>Mình là người thích tìm hiểu cách mọi thứ hoạt động, đặc biệt là công nghệ và thiết kế. Mình tin rằng mỗi dự án, dù nhỏ, đều là cơ hội để học thêm một điều mới. Hiện tại, mình tập trung phát triển kiến thức chuyên môn, tư duy giải quyết vấn đề và khả năng sáng tạo.</p></div>
+          <div class="glass facts">
+            <div class="fact"><span>HỌ VÀ TÊN</span><strong>Nguyễn Tên Của Bạn</strong></div>
+            <div class="fact"><span>CHUYÊN NGÀNH</span><strong>Hệ thống thông tin</strong></div>
+            <div class="fact"><span>ĐỊNH HƯỚNG</span><strong>Công nghệ & sáng tạo</strong></div>
+            <div class="fact"><span>SỞ THÍCH</span><strong>Thiết kế · Học hỏi</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <div class="section-head"><p>02 / Skills</p><h2>Kỹ năng & mối quan tâm</h2></div>
+        <div class="glass skills">
+          <span class="chip">HTML & CSS</span><span class="chip">C++</span><span class="chip">Python</span>
+          <span class="chip">SQL</span><span class="chip">Thiết kế giao diện</span><span class="chip">Sáng tạo nội dung</span>
+          <span class="chip">Làm việc nhóm</span><span class="chip">Tự học</span>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <div class="section-head"><p>03 / Selected work</p><h2>Dự án nổi bật</h2></div>
+        <div class="project-grid">
+          <article class="glass project"><div><div class="project-icon">⌘</div><h3>Website học tập</h3><p>Ý tưởng xây dựng nền tảng học tập trực tuyến với nội dung tương tác và trải nghiệm thân thiện.</p></div><span class="chip">Web development</span></article>
+          <article class="glass project"><div><div class="project-icon">✦</div><h3>Ứng dụng quản lý</h3><p>Thực hành phân tích yêu cầu và xây dựng chương trình quản lý dữ liệu bằng ngôn ngữ lập trình.</p></div><span class="chip">Programming</span></article>
+          <article class="glass project"><div><div class="project-icon">◈</div><h3>Sáng tạo nội dung</h3><p>Khám phá cách kết hợp hình ảnh, chuyển động và âm thanh để kể những câu chuyện ngắn.</p></div><span class="chip">Creative</span></article>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="glass contact">
+          <div><div class="section-head"><p>04 / Contact</p><h2>Cùng kết nối nhé!</h2></div><p>Mình luôn sẵn sàng trao đổi về học tập, công nghệ và những ý tưởng thú vị.</p></div>
+          <div class="actions">
+            <a class="btn primary" href="mailto:your-email@example.com">Gửi email ↗</a>
+            <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> Tên Của Bạn. Made with curiosity ✦</footer>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
